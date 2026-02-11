@@ -1,0 +1,74 @@
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --surface: #ffffff;
+  --surface-muted: #f4f6fb;
+  --text-strong: #1a2333;
+  --text-muted: #5b6a7f;
+  --accent-strong: #2c6cff;
+  --accent-soft: #dbe7ff;
+  --border: #dde3ee;
+  --danger: #d94830;
+  --shadow-soft: 0 14px 40px rgba(35, 46, 65, 0.08);
+  --shadow-strong: 0 18px 48px rgba(35, 46, 65, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-strong);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #f0f6ff 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, #ffe9d6 0%, transparent 42%),
+    linear-gradient(180deg, #f9fbff 0%, #f4f7ff 45%, #eef3ff 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn.primary {
+  background: var(--accent-strong);
+  color: var(--surface);
+  box-shadow: 0 12px 24px rgba(44, 108, 255, 0.2);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: var(--surface);
+  color: var(--text-strong);
+  border-color: var(--border);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

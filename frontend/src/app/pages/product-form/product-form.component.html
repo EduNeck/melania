@@ -1,0 +1,110 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Producto</p>
+      <h1>{{ isEditMode ? "Editar producto" : "Agregar producto" }}</h1>
+      <p class="subtitle">
+        Completa los datos requeridos para registrar el producto.
+      </p>
+    </div>
+    <button class="btn ghost" type="button" (click)="goBack()">Volver</button>
+  </div>
+
+  <div *ngIf="loading" class="state-card">Cargando informaci&#243;n...</div>
+
+  <form
+    *ngIf="!loading"
+    class="form-card"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="form-grid">
+      <div class="field" [class.invalid]="isInvalid('id')">
+        <label for="id">Id del producto</label>
+        <input
+          id="id"
+          type="text"
+          formControlName="id"
+          [attr.disabled]="isEditMode ? '' : null"
+        />
+        <p class="hint" *ngIf="form.get('id')?.pending">
+          Validando identificador...
+        </p>
+        <p class="error" *ngIf="isInvalid('id')">{{ getErrorMessage("id") }}</p>
+      </div>
+
+      <div class="field" [class.invalid]="isInvalid('name')">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" formControlName="name" />
+        <p class="error" *ngIf="isInvalid('name')">
+          {{ getErrorMessage("name") }}
+        </p>
+      </div>
+
+      <div class="field" [class.invalid]="isInvalid('description')">
+        <label for="description">Descripci&#243;n</label>
+        <textarea
+          id="description"
+          rows="4"
+          formControlName="description"
+        ></textarea>
+        <p class="error" *ngIf="isInvalid('description')">
+          {{ getErrorMessage("description") }}
+        </p>
+      </div>
+
+      <div class="field" [class.invalid]="isInvalid('logo')">
+        <label for="logo">URL del logo</label>
+        <input id="logo" type="url" formControlName="logo" />
+        <p class="error" *ngIf="isInvalid('logo')">
+          {{ getErrorMessage("logo") }}
+        </p>
+      </div>
+
+      <div class="field" [class.invalid]="isInvalid('date_release')">
+        <label for="date_release">Fecha de liberaci&#243;n</label>
+        <input
+          id="date_release"
+          type="date"
+          formControlName="date_release"
+          [attr.min]="minReleaseDate"
+        />
+        <p class="error" *ngIf="isInvalid('date_release')">
+          {{ getErrorMessage("date_release") }}
+        </p>
+      </div>
+
+      <div class="field" [class.invalid]="isInvalid('date_revision')">
+        <label for="date_revision">Fecha de revisi&#243;n</label>
+        <input
+          id="date_revision"
+          type="date"
+          formControlName="date_revision"
+          [attr.min]="expectedRevisionDate"
+          [attr.max]="expectedRevisionDate"
+        />
+        <p class="hint" *ngIf="expectedRevisionDate">
+          Debe coincidir con {{ expectedRevisionDate }}
+        </p>
+        <p class="error" *ngIf="isInvalid('date_revision')">
+          {{ getErrorMessage("date_revision") }}
+        </p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn ghost" type="button" (click)="onReset()">
+        Reiniciar
+      </button>
+      <button
+        class="btn primary"
+        type="submit"
+        [disabled]="saving || form.pending"
+      >
+        {{ isEditMode ? "Guardar cambios" : "Agregar producto" }}
+      </button>
+    </div>
+
+    <div *ngIf="formError" class="state-card error">{{ formError }}</div>
+  </form>
+</section>

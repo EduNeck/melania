@@ -1,0 +1,90 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Catálogo</p>
+      <h1>Productos financieros</h1>
+      <p class="subtitle">
+        Explora el portafolio disponible y administra sus detalles.
+      </p>
+    </div>
+    <button class="btn primary" type="button" (click)="goToCreate()">
+      Agregar producto
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <label class="search">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="search"
+        placeholder="Buscar por id, nombre o descripción"
+        [value]="searchTerm"
+        (input)="onSearch($any($event.target).value)"
+      />
+    </label>
+
+    <div class="result-meta">
+      <span class="count">{{ resultsCount }} resultados</span>
+      <label class="page-size">
+        Mostrar
+        <select
+          [value]="pageSize"
+          (change)="onPageSizeChange($any($event.target).value)"
+        >
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state-card">Cargando productos...</div>
+  <div *ngIf="error" class="state-card error">{{ error }}</div>
+  <div
+    *ngIf="!loading && !error && limitedProducts.length === 0"
+    class="state-card"
+  >
+    No encontramos resultados con este filtro.
+  </div>
+
+  <div class="grid" *ngIf="!loading && !error && limitedProducts.length">
+    <article
+      class="product-card"
+      *ngFor="let product of limitedProducts; trackBy: trackById"
+    >
+      <div class="product-info">
+        <img
+          class="logo"
+          [src]="product.logo"
+          [alt]="'Logo de ' + product.name"
+          (error)="onImageError($event)"
+        />
+        <div>
+          <p class="product-id">ID {{ product.id }}</p>
+          <h3>{{ product.name }}</h3>
+          <p class="description">{{ product.description }}</p>
+          <div class="tags">
+            <span>Libera: {{ product.date_release | date: "yyyy-MM-dd" }}</span>
+            <span
+              >Revisi&#243;n:
+              {{ product.date_revision | date: "yyyy-MM-dd" }}</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="menu" (click)="$event.stopPropagation()">
+        <button
+          class="icon-button"
+          type="button"
+          (click)="toggleMenu($event, product.id)"
+        >
+          ...
+        </button>
+        <div class="menu-panel" *ngIf="openMenuId === product.id">
+          <button type="button" (click)="goToEdit(product.id)">Editar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
